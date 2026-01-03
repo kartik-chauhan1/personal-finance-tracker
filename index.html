@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Personal Finance Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="google-adsense-account" content="ca-pub-9118386818180258">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- CSS -->
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+<div class="container">
+
+<h1>💰 Personal Finance Tracker</h1>
+<p class="subtitle">Track • Save • Invest • Grow with confidence</p>
+<!-- <button onclick="logout()" class="logout-btn">
+  <span>Logout</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+    <polyline points="16,17 21,12 16,7"/>
+    <line x1="21" y1="12" x2="9" y2="12"/>
+  </svg>
+</button> -->
+<div id="adminPanel" style="display:none;">
+  <button onclick="syncToSheet()" class="logout-btn" style="margin-left:10px;">
+    <span>Sync to Google Sheet</span>
+  </button>
+</div>
+
+<!-- Promo marquee: coupon code -->
+<div class="promo-marquee" role="region" aria-label="Promotional coupon">
+  <div class="marquee" aria-hidden="false">
+ <span class="marquee-item">🔓 Unlock smarter money moves — use <strong>PFTRACK10</strong> for 10% off Pro! ✨</span>
+    <span class="marquee-item">⏳ Limited-time: save more with smarter tracking — enter <strong>PFTRACK10</strong> at checkout</span>
+    <span class="marquee-item">💡 Upgrade to Pro with <strong>PFTRACK10</strong> — personalized insights, calmer finances</span>
+  </div>
+</div>
+
+<div style="display:flex;gap:10px;align-items:center;">
+  <input type="month" id="monthPicker">
+  <select id="viewMode" style="background:var(--surface);color:var(--text);border:1px solid var(--border);padding:10px 12px;border-radius:10px;">
+    <option value="current">Current month</option>
+    <option value="month">Choose month</option>
+    <option value="all">All months</option>
+  </select>
+</div>
+
+<div class="dashboard">
+  <div class="card"><small>Income</small><h2 id="income" class="income">₹0</h2></div>
+  <div class="card"><small>Expense</small><h2 id="expense" class="expense">₹0</h2></div>
+  <div class="card"><small>Savings</small><h2 id="saving" class="saving">₹0</h2></div>
+  <div class="card"><small>Investment</small><h2 id="investment" class="investment">₹0</h2></div>
+  <div class="card"><small>Balance</small><h2 id="balance" class="balance">₹0</h2></div>
+</div>
+
+<div class="main">
+
+<div class="section">
+<h3>Add Transaction</h3><br>
+<input type="date" id="date"><br><br>
+<input type="text" id="desc" placeholder="Description"><br><br>
+
+<div class="types">
+  <div class="type income active">Income</div>
+  <div class="type expense">Expense</div>
+  <div class="type saving">Saving</div>
+  <div class="type investment">Investment</div>
+</div>
+
+<input type="number" id="amt" placeholder="Amount"><br><br>
+<button onclick="addTx()">Add Transaction</button>
+</div>
+
+<div class="section">
+<h3>Recent Transactions</h3>
+<div class="list" id="list"></div>
+</div>
+
+</div>
+
+<div class="section" style="margin-top:26px">
+  <div class="chartHeader">
+    <h3>Financial Distribution</h3>
+    <select id="chartType">
+      <option value="bar">Bar</option>
+      <option value="pie">Pie</option>
+      <option value="doughnut">Doughnut</option>
+    </select>
+  </div>
+  <canvas id="financeChart" height="200"></canvas>
+</div>
+
+</div>
+
+<!-- Delete Modal -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3>Delete Transaction?</h3>
+    <p class="subtitle">This action cannot be undone</p>
+    <div class="modal-actions">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="danger" id="danger" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- <script>
+if (!localStorage.getItem('loggedInUser')) {
+    window.location.href = 'login/login.html';
+}
+
+// Check if user is admin and show admin panel
+const users = JSON.parse(localStorage.getItem('users') || '[]');
+const loggedInUser = localStorage.getItem('loggedInUser');
+const user = users.find(u => u.email === loggedInUser);
+if (user && user.role === 'admin') {
+    document.getElementById('adminPanel').style.display = 'block';
+}
+</script> -->
+<script src="app.js"></script>
+</body>
+</html>
